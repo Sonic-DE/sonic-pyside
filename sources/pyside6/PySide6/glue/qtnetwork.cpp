@@ -131,8 +131,10 @@ static HttpHeaderRange qHttpHeaderRangeFromSequence(PyObject *t)
         return {};
 
     Shiboken::AutoDecRef start(PySequence_GetItem(t, 0));
+    if (start.isNull())
+        return {}; // __getitem__() raised
     Shiboken::AutoDecRef end(PySequence_GetItem(t, 1));
-    if (start.isNull() || end.isNull())
+    if (end.isNull())
         return {};
     return {rangeValueFromPython(start), rangeValueFromPython(end)};
 }
@@ -152,6 +154,8 @@ static PyObject *rangeValueToPython(const std::optional<RangeType> &v)
     result.reserve(size);
     for (Py_ssize_t i = 0; i < size; ++i) {
         Shiboken::AutoDecRef start(PySequence_GetItem(sequence, i));
+        if (start.isNull())
+            break; // __getitem__() raised
         result.append(qHttpHeaderRangeFromSequence(start.object()));
     }
     return result;

@@ -28,6 +28,18 @@ def range_list(headers):
     return ranges
 
 
+class EvilList(list):
+    """A list whose __getitem__ raises."""
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fail_row = 1
+
+    def __getitem__(self, row):
+        if row == self.fail_row:
+            raise IndexError
+        return super().__getitem__(row)
+
+
 class QHttpHeadersTest(unittest.TestCase):
     '''Test case for QHttpHeaders.'''
 
@@ -102,6 +114,13 @@ class QHttpHeadersTest(unittest.TestCase):
         with self.assertRaises(OverflowError):
             h.setRangeValues([(2**63, None)])
         self.assertEqual(range_list(h), [(1, 2)])
+
+    @unittest.skipUnless(HAS_QT_612, "QHttpHeaderRangeSet needs Qt 6.12")
+    def testGetItemRaises(self):
+        hs = QtNetwork.QHttpHeaderRangeSet()
+        with self.assertRaises(IndexError):
+            el = EvilList([(1, 2), (3, 4), (5, None)])
+            hs.setRanges(el)
 
 
 if __name__ == '__main__':
