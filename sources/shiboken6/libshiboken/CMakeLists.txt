@@ -132,6 +132,15 @@ target_include_directories(libshiboken PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
 )
 
+# Ask Python for NumPy's headers. Pass an empty NUMPY_INCLUDE_DIR to build without NumPy.
+if(NOT DEFINED NUMPY_INCLUDE_DIR AND NOT SHIBOKEN_IS_CROSS_BUILD)
+    execute_process(
+        COMMAND ${Python_EXECUTABLE} -c "import numpy; print(numpy.get_include())"
+        OUTPUT_VARIABLE NUMPY_INCLUDE_DIR
+        ERROR_QUIET
+        OUTPUT_STRIP_TRAILING_WHITESPACE)
+endif()
+
 if (NOT "${NUMPY_INCLUDE_DIR}" STREQUAL "")
     message(STATUS "NUMPY_INCLUDE_DIR: " ${NUMPY_INCLUDE_DIR})
     target_include_directories(libshiboken PRIVATE ${NUMPY_INCLUDE_DIR})
