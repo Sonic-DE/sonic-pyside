@@ -15,8 +15,8 @@ endif()
 
 # BUILD_DIR and QT_DIR are used by init_paths.py for setting
 # the path to the testbinding module
-get_filename_component(BUILD_DIR "${CMAKE_BINARY_DIR}" DIRECTORY)
-get_filename_component(BUILD_DIR "${CMAKE_BINARY_DIR}" DIRECTORY)
+# The project's own build directory: CMAKE_BINARY_DIR is the top one when built with shiboken6
+get_filename_component(BUILD_DIR "${pysidebindings_BINARY_DIR}" DIRECTORY)
 set(QT_DIR "${QT6_INSTALL_PREFIX}")
 
 macro(TEST_QT_MODULE var name)
