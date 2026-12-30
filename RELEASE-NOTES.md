@@ -2,7 +2,7 @@
 
 Lets apps written in Python use Qt, the toolkit SonicDE is built with, so they fit right in on your desktop.
 
-## Unreleased
+## 6.12.1 (2026-12-30)
 
 - Python apps can pass NumPy arrays straight to Qt, for example to draw thousands of points at once.
 - Builds on FreeBSD and GhostBSD.
